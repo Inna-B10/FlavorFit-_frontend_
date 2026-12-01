@@ -24,7 +24,7 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         query: `
         mutation Register($data: RegisterInput!) {
-          register(data: $data) {
+          register: auth_register(data: $data) {
             user {
               avatarUrl
               email

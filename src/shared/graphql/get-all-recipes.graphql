@@ -1,5 +1,5 @@
 query GetAllRecipes($input: RecipesQueryInput!) {
-  allRecipes(input: $input) {
+  allRecipes: recipes_getAllRecipes(input: $input) {
     calories
     cookingTime
     description

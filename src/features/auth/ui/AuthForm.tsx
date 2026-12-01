@@ -38,7 +38,7 @@ export function AuthForm({
     clearErrors('root')
     try {
       await onSubmit(values)
-    } catch (e) {
+    } catch {
       setError('root', { type: 'server', message: 'Something went wrong' })
     }
   }

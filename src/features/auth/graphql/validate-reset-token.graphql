@@ -1,3 +1,3 @@
 query ValidateResetToken($token: String!) {
-  validateResetToken(token: $token)
+  validateResetToken: auth_validateResetToken(token: $token)
 }

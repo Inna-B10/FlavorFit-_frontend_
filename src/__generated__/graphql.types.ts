@@ -33,6 +33,45 @@ export type AddOneItemToCartInput = {
   listItemId: Scalars['String']['input'];
 };
 
+export type AdminRecipeDraftModel = {
+  calories?: Maybe<Scalars['Int']['output']>;
+  cookingTime?: Maybe<Scalars['Int']['output']>;
+  createdAt: Scalars['DateTime']['output'];
+  description: Scalars['String']['output'];
+  difficulty: Difficulty;
+  dishType: DishType;
+  images: Array<RecipeDraftImageModel>;
+  ingredients: Array<IngredientDraftModel>;
+  nutritionFacts?: Maybe<NutritionFactDraftModel>;
+  publishedRecipeId?: Maybe<Scalars['String']['output']>;
+  recipeDraftId: Scalars['String']['output'];
+  recipeSteps: Array<RecipeStepDraftModel>;
+  reviewNote?: Maybe<Scalars['String']['output']>;
+  reviewNoteEditor?: Maybe<UserModel>;
+  reviewNoteUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  reviewedAt?: Maybe<Scalars['DateTime']['output']>;
+  reviewer?: Maybe<UserModel>;
+  status: RecipeDraftStatus;
+  tags: Array<Scalars['String']['output']>;
+  title: Scalars['String']['output'];
+  updatedAt: Scalars['DateTime']['output'];
+  user?: Maybe<UserModel>;
+  userId: Scalars['String']['output'];
+};
+
+export type AdminUpdateRecipeDraftInput = {
+  calories?: InputMaybe<Scalars['Int']['input']>;
+  cookingTime?: InputMaybe<Scalars['Int']['input']>;
+  description: Scalars['String']['input'];
+  difficulty: Difficulty;
+  dishType: DishType;
+  images?: InputMaybe<Array<RecipeImageInput>>;
+  nutritionFacts?: InputMaybe<NutritionFactsInput>;
+  recipeSteps: Array<CreateRecipeStepInput>;
+  tags: Array<Scalars['String']['input']>;
+  title: Scalars['String']['input'];
+};
+
 export type AuthResponse = {
   user: UserModel;
 };
@@ -88,11 +127,17 @@ export type CreateCommentInput = {
   recipeId: Scalars['String']['input'];
 };
 
+export type CreateIngredientDraftInput = {
+  ingredientNote?: InputMaybe<Scalars['String']['input']>;
+  productId?: InputMaybe<Scalars['String']['input']>;
+  quantity?: InputMaybe<Scalars['Decimal']['input']>;
+  rawProductName?: InputMaybe<Scalars['String']['input']>;
+  recipeUnit?: InputMaybe<RecipeUnit>;
+};
+
 export type CreateIngredientInput = {
   ingredientNote?: InputMaybe<Scalars['String']['input']>;
-  productIconUrl?: InputMaybe<Scalars['String']['input']>;
-  productId?: InputMaybe<Scalars['String']['input']>;
-  productName?: InputMaybe<Scalars['String']['input']>;
+  productId: Scalars['String']['input'];
   quantity: Scalars['Decimal']['input'];
   recipeUnit: RecipeUnit;
 };
@@ -101,11 +146,18 @@ export type CreateOrderInput = {
   orderNote?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type CreateProductFamilyInput = {
+  familyName: Scalars['String']['input'];
+};
+
 export type CreateProductInput = {
+  culinaryForm?: InputMaybe<CulinaryForm>;
+  familyId?: InputMaybe<Scalars['String']['input']>;
   iconUrl?: InputMaybe<Scalars['String']['input']>;
   productName: Scalars['String']['input'];
   productVariants?: InputMaybe<Array<CreateProductVariantInput>>;
   recipeUnit: RecipeUnit;
+  searchTerms?: InputMaybe<Array<Scalars['String']['input']>>;
 };
 
 export type CreateProductVariantInput = {
@@ -116,26 +168,52 @@ export type CreateProductVariantInput = {
   variantNote?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type CreateRecipeDraftInput = {
+  calories?: InputMaybe<Scalars['Int']['input']>;
+  cookingTime?: InputMaybe<Scalars['Int']['input']>;
+  description: Scalars['String']['input'];
+  difficulty: Difficulty;
+  dishType: DishType;
+  images: Array<RecipeImageInput>;
+  ingredients: Array<CreateIngredientDraftInput>;
+  nutritionFacts?: InputMaybe<NutritionFactsInput>;
+  recipeSteps: Array<CreateRecipeStepInput>;
+  tags?: InputMaybe<Array<Scalars['String']['input']>>;
+  title: Scalars['String']['input'];
+};
+
 export type CreateRecipeInput = {
   calories?: InputMaybe<Scalars['Int']['input']>;
   cookingTime?: InputMaybe<Scalars['Int']['input']>;
   description: Scalars['String']['input'];
   difficulty: Difficulty;
   dishType: DishType;
+  images: Array<RecipeImageInput>;
   ingredients: Array<CreateIngredientInput>;
   nutritionFacts?: InputMaybe<NutritionFactsInput>;
-  recipeSteps?: InputMaybe<Array<CreateRecipeStepInput>>;
-  slug: Scalars['String']['input'];
+  recipeSteps: Array<CreateRecipeStepInput>;
   tags?: InputMaybe<Array<Scalars['String']['input']>>;
   title: Scalars['String']['input'];
 };
 
 export type CreateRecipeStepInput = {
   content: Scalars['String']['input'];
-  stepNumber?: InputMaybe<Scalars['Int']['input']>;
+  image?: InputMaybe<RecipeImageInput>;
   title?: InputMaybe<Scalars['String']['input']>;
 };
 
+export const CulinaryForm = {
+  CannedJarred: 'CANNED_JARRED',
+  Dried: 'DRIED',
+  Extract: 'EXTRACT',
+  Fresh: 'FRESH',
+  Frozen: 'FROZEN',
+  Other: 'OTHER',
+  PasteSauce: 'PASTE_SAUCE',
+  SpiceHerbSeasoning: 'SPICE_HERB_SEASONING'
+} as const;
+
+export type CulinaryForm = typeof CulinaryForm[keyof typeof CulinaryForm];
 export const Difficulty = {
   Easy: 'EASY',
   Hard: 'HARD',
@@ -195,6 +273,17 @@ export const Gender = {
 } as const;
 
 export type Gender = typeof Gender[keyof typeof Gender];
+export type IngredientDraftModel = {
+  ingredientDraftId: Scalars['String']['output'];
+  ingredientNote?: Maybe<Scalars['String']['output']>;
+  originalProductName?: Maybe<Scalars['String']['output']>;
+  product?: Maybe<ProductModel>;
+  productId?: Maybe<Scalars['String']['output']>;
+  quantity?: Maybe<Scalars['Decimal']['output']>;
+  rawProductName?: Maybe<Scalars['String']['output']>;
+  recipeUnit?: Maybe<RecipeUnit>;
+};
+
 export type IngredientModel = {
   ingredientId: Scalars['String']['output'];
   ingredientNote?: Maybe<Scalars['String']['output']>;
@@ -210,206 +299,289 @@ export type LoginInput = {
 };
 
 export type Mutation = {
-  addManyItemsToCartInput: CartModel;
-  addOneItemToCart: CartModel;
-  changePassword: UserModel;
-  createComment: CommentModel;
-  createOrder: OrderModel;
-  createProduct: ProductModel;
-  createProductVariant: ProductVariantModel;
-  createRecipe: RecipeModel;
-  deleteAvatar: Scalars['Boolean']['output'];
-  deleteComment: CommentModel;
-  deleteOrder: Scalars['Boolean']['output'];
-  deleteProduct: ProductModel;
-  deleteProductVariant: ProductVariantModel;
-  deleteRecipe: RecipeModel;
-  deleteUser: Scalars['Boolean']['output'];
-  login: AuthResponse;
-  logout: Scalars['Boolean']['output'];
-  refreshRecipeInShoppingList: ShoppingListModel;
-  register: AuthResponse;
-  removeAllCartItems: CartModel;
-  removeCartItem: CartModel;
-  removeRecipeFromShoppingList: ShoppingListModel;
-  requestPasswordReset?: Maybe<Scalars['String']['output']>;
-  requestVerificationEmail?: Maybe<Scalars['String']['output']>;
-  resetPassword: Scalars['Boolean']['output'];
-  toggleLike: ToggleLikeResponse;
-  updateAvatar: UserModel;
-  updateCartItemPurchase: CartModel;
-  updateComment: CommentModel;
-  updateFullProfile: FullProfileModel;
-  updateProduct: ProductModel;
-  updateProductVariant: ProductVariantModel;
-  updateRecipe: RecipeModel;
-  updateUser: UserModel;
-  verifyEmail: AuthResponse;
+  auth_changePassword: UserModel;
+  auth_login: AuthResponse;
+  auth_logout: Scalars['Boolean']['output'];
+  auth_register: AuthResponse;
+  auth_requestPasswordReset?: Maybe<Scalars['String']['output']>;
+  auth_resendVerification?: Maybe<Scalars['String']['output']>;
+  auth_resetPassword: Scalars['Boolean']['output'];
+  auth_verifyEmail: AuthResponse;
+  carts_addManyItemsToCart: CartModel;
+  carts_addOneItemToCart: CartModel;
+  carts_removeAllCartItems: CartModel;
+  carts_removeCartItem: CartModel;
+  carts_updateCartItemPurchase: CartModel;
+  ordersAdmin_deleteOrder: Scalars['Boolean']['output'];
+  orders_createOrder: OrderModel;
+  productFamily_createFamily: ProductFamilyModel;
+  productFamily_deleteFamily: ProductFamilyModel;
+  productFamily_updateFamily: ProductFamilyModel;
+  productVariants_createVariant: ProductVariantModel;
+  productVariants_deleteVariant: ProductVariantModel;
+  productVariants_updateVariant: ProductVariantModel;
+  products_createProduct: ProductModel;
+  products_deleteProduct: ProductModel;
+  products_updateProduct: ProductModel;
+  reactions_createComment: CommentModel;
+  reactions_deleteComment: CommentModel;
+  reactions_toggleLike: ToggleLikeResponse;
+  reactions_updateComment: CommentModel;
+  recipeDraftsAdmin_approveDraft: RecipeModel;
+  recipeDraftsAdmin_rejectDraft: AdminRecipeDraftModel;
+  recipeDraftsAdmin_resolveDraftIngredient: IngredientDraftModel;
+  recipeDraftsAdmin_updateDraft: AdminRecipeDraftModel;
+  recipeDraftsAdmin_updateReviewNote: AdminRecipeDraftModel;
+  recipeDrafts_createDraft: RecipeDraftModel;
+  recipeDrafts_updateDraft: RecipeDraftModel;
+  recipesAdmin_createRecipe: RecipeModel;
+  recipesAdmin_deleteRecipe: RecipeModel;
+  recipesAdmin_updateRecipe: RecipeModel;
+  recipes_updateRecipe: RecipeModel;
+  shoppingLists_refreshRecipeIngList: ShoppingListModel;
+  shoppingLists_removeRecipeFromList: ShoppingListModel;
+  usersAdmin_deleteUser: Scalars['Boolean']['output'];
+  users_deleteAvatar: Scalars['Boolean']['output'];
+  users_updateAvatar: UserModel;
+  users_updateFullProfile: FullProfileModel;
+  users_updateMe: UserModel;
 };
 
 
-export type MutationAddManyItemsToCartInputArgs = {
-  input: AddManyItemsToCartInputInput;
-};
-
-
-export type MutationAddOneItemToCartArgs = {
-  input: AddOneItemToCartInput;
-};
-
-
-export type MutationChangePasswordArgs = {
+export type MutationAuth_ChangePasswordArgs = {
   data: ChangePasswordInput;
 };
 
 
-export type MutationCreateCommentArgs = {
-  input: CreateCommentInput;
+export type MutationAuth_LoginArgs = {
+  data: LoginInput;
 };
 
 
-export type MutationCreateOrderArgs = {
+export type MutationAuth_RegisterArgs = {
+  data: RegisterInput;
+};
+
+
+export type MutationAuth_RequestPasswordResetArgs = {
+  data: RequestEmailActionsInput;
+};
+
+
+export type MutationAuth_ResendVerificationArgs = {
+  data: RequestEmailActionsInput;
+};
+
+
+export type MutationAuth_ResetPasswordArgs = {
+  data: ResetPasswordInput;
+};
+
+
+export type MutationAuth_VerifyEmailArgs = {
+  token: Scalars['String']['input'];
+};
+
+
+export type MutationCarts_AddManyItemsToCartArgs = {
+  input: AddManyItemsToCartInputInput;
+};
+
+
+export type MutationCarts_AddOneItemToCartArgs = {
+  input: AddOneItemToCartInput;
+};
+
+
+export type MutationCarts_RemoveCartItemArgs = {
+  input: RemoveCartItemInput;
+};
+
+
+export type MutationCarts_UpdateCartItemPurchaseArgs = {
+  input: UpdateCartItemPurchaseInput;
+};
+
+
+export type MutationOrdersAdmin_DeleteOrderArgs = {
+  orderId: Scalars['String']['input'];
+};
+
+
+export type MutationOrders_CreateOrderArgs = {
   input: CreateOrderInput;
 };
 
 
-export type MutationCreateProductArgs = {
-  input: CreateProductInput;
+export type MutationProductFamily_CreateFamilyArgs = {
+  input: CreateProductFamilyInput;
 };
 
 
-export type MutationCreateProductVariantArgs = {
+export type MutationProductFamily_DeleteFamilyArgs = {
+  familyId: Scalars['String']['input'];
+};
+
+
+export type MutationProductFamily_UpdateFamilyArgs = {
+  familyId: Scalars['String']['input'];
+  input: UpdateProductFamilyInput;
+};
+
+
+export type MutationProductVariants_CreateVariantArgs = {
   input: CreateProductVariantInput;
   productId: Scalars['String']['input'];
 };
 
 
-export type MutationCreateRecipeArgs = {
-  input: CreateRecipeInput;
-};
-
-
-export type MutationDeleteCommentArgs = {
-  commentId: Scalars['String']['input'];
-};
-
-
-export type MutationDeleteOrderArgs = {
-  orderId: Scalars['String']['input'];
-};
-
-
-export type MutationDeleteProductArgs = {
-  productId: Scalars['String']['input'];
-};
-
-
-export type MutationDeleteProductVariantArgs = {
+export type MutationProductVariants_DeleteVariantArgs = {
   productVariantId: Scalars['String']['input'];
 };
 
 
-export type MutationDeleteRecipeArgs = {
-  recipeId: Scalars['String']['input'];
-};
-
-
-export type MutationDeleteUserArgs = {
-  userId: Scalars['String']['input'];
-};
-
-
-export type MutationLoginArgs = {
-  data: LoginInput;
-};
-
-
-export type MutationRefreshRecipeInShoppingListArgs = {
-  input: RecipeInShoppingListInput;
-};
-
-
-export type MutationRegisterArgs = {
-  data: RegisterInput;
-};
-
-
-export type MutationRemoveCartItemArgs = {
-  input: RemoveCartItemInput;
-};
-
-
-export type MutationRemoveRecipeFromShoppingListArgs = {
-  input: RecipeInShoppingListInput;
-};
-
-
-export type MutationRequestPasswordResetArgs = {
-  data: RequestEmailActionsInput;
-};
-
-
-export type MutationRequestVerificationEmailArgs = {
-  data: RequestEmailActionsInput;
-};
-
-
-export type MutationResetPasswordArgs = {
-  data: ResetPasswordInput;
-};
-
-
-export type MutationToggleLikeArgs = {
-  recipeId: Scalars['String']['input'];
-};
-
-
-export type MutationUpdateAvatarArgs = {
-  data: UpdateAvatarInput;
-};
-
-
-export type MutationUpdateCartItemPurchaseArgs = {
-  input: UpdateCartItemPurchaseInput;
-};
-
-
-export type MutationUpdateCommentArgs = {
-  commentId: Scalars['String']['input'];
-  input: CreateCommentInput;
-};
-
-
-export type MutationUpdateFullProfileArgs = {
-  data: FullProfileUpdateInput;
-};
-
-
-export type MutationUpdateProductArgs = {
-  input: UpdateProductInput;
-  productId: Scalars['String']['input'];
-};
-
-
-export type MutationUpdateProductVariantArgs = {
+export type MutationProductVariants_UpdateVariantArgs = {
   input: UpdateProductVariantInput;
   productVariantId: Scalars['String']['input'];
 };
 
 
-export type MutationUpdateRecipeArgs = {
+export type MutationProducts_CreateProductArgs = {
+  input: CreateProductInput;
+};
+
+
+export type MutationProducts_DeleteProductArgs = {
+  productId: Scalars['String']['input'];
+};
+
+
+export type MutationProducts_UpdateProductArgs = {
+  input: UpdateProductInput;
+  productId: Scalars['String']['input'];
+};
+
+
+export type MutationReactions_CreateCommentArgs = {
+  input: CreateCommentInput;
+};
+
+
+export type MutationReactions_DeleteCommentArgs = {
+  commentId: Scalars['String']['input'];
+};
+
+
+export type MutationReactions_ToggleLikeArgs = {
+  recipeId: Scalars['String']['input'];
+};
+
+
+export type MutationReactions_UpdateCommentArgs = {
+  commentId: Scalars['String']['input'];
+  input: CreateCommentInput;
+};
+
+
+export type MutationRecipeDraftsAdmin_ApproveDraftArgs = {
+  recipeDraftId: Scalars['String']['input'];
+};
+
+
+export type MutationRecipeDraftsAdmin_RejectDraftArgs = {
+  input: RejectRecipeDraftInput;
+  recipeDraftId: Scalars['String']['input'];
+};
+
+
+export type MutationRecipeDraftsAdmin_ResolveDraftIngredientArgs = {
+  ingredientDraftId: Scalars['String']['input'];
+  input: ResolveDraftIngredientInput;
+  recipeDraftId: Scalars['String']['input'];
+};
+
+
+export type MutationRecipeDraftsAdmin_UpdateDraftArgs = {
+  input: AdminUpdateRecipeDraftInput;
+  recipeDraftId: Scalars['String']['input'];
+};
+
+
+export type MutationRecipeDraftsAdmin_UpdateReviewNoteArgs = {
+  recipeDraftId: Scalars['String']['input'];
+  reviewNote: Scalars['String']['input'];
+};
+
+
+export type MutationRecipeDrafts_CreateDraftArgs = {
+  input: CreateRecipeDraftInput;
+};
+
+
+export type MutationRecipeDrafts_UpdateDraftArgs = {
+  input: UpdateRecipeDraftInput;
+  recipeDraftId: Scalars['String']['input'];
+};
+
+
+export type MutationRecipesAdmin_CreateRecipeArgs = {
+  input: CreateRecipeInput;
+};
+
+
+export type MutationRecipesAdmin_DeleteRecipeArgs = {
+  recipeId: Scalars['String']['input'];
+};
+
+
+export type MutationRecipesAdmin_UpdateRecipeArgs = {
   input: UpdateRecipeInput;
   recipeId: Scalars['String']['input'];
 };
 
 
-export type MutationUpdateUserArgs = {
-  data: UserUpdateInput;
+export type MutationRecipes_UpdateRecipeArgs = {
+  input: UpdateRecipeInput;
+  recipeId: Scalars['String']['input'];
 };
 
 
-export type MutationVerifyEmailArgs = {
-  token: Scalars['String']['input'];
+export type MutationShoppingLists_RefreshRecipeIngListArgs = {
+  input: RecipeInShoppingListInput;
+};
+
+
+export type MutationShoppingLists_RemoveRecipeFromListArgs = {
+  input: RecipeInShoppingListInput;
+};
+
+
+export type MutationUsersAdmin_DeleteUserArgs = {
+  userId: Scalars['String']['input'];
+};
+
+
+export type MutationUsers_UpdateAvatarArgs = {
+  data: UpdateAvatarInput;
+};
+
+
+export type MutationUsers_UpdateFullProfileArgs = {
+  data: FullProfileUpdateInput;
+};
+
+
+export type MutationUsers_UpdateMeArgs = {
+  data: UserUpdateInput;
+};
+
+export type NutritionFactDraftModel = {
+  carbohydrates?: Maybe<Scalars['Decimal']['output']>;
+  factDraftId: Scalars['String']['output'];
+  fats?: Maybe<Scalars['Decimal']['output']>;
+  fiber?: Maybe<Scalars['Decimal']['output']>;
+  protein?: Maybe<Scalars['Decimal']['output']>;
+  sugar?: Maybe<Scalars['Decimal']['output']>;
 };
 
 export type NutritionFactsInput = {
@@ -473,13 +645,21 @@ export const OrderStatus = {
 } as const;
 
 export type OrderStatus = typeof OrderStatus[keyof typeof OrderStatus];
+export type ProductFamilyModel = {
+  familyId: Scalars['String']['output'];
+  familyName: Scalars['String']['output'];
+};
+
 export type ProductModel = {
+  culinaryForm?: Maybe<CulinaryForm>;
+  family?: Maybe<ProductFamilyModel>;
   iconUrl?: Maybe<Scalars['String']['output']>;
   isActive: Scalars['Boolean']['output'];
   productId: Scalars['String']['output'];
   productName: Scalars['String']['output'];
   productVariants?: Maybe<Array<ProductVariantModel>>;
   recipeUnit: RecipeUnit;
+  searchTerms: Array<Scalars['String']['output']>;
 };
 
 export type ProductVariantModel = {
@@ -492,90 +672,185 @@ export type ProductVariantModel = {
 };
 
 export type Query = {
-  adminAllRecipes: Array<RecipeModel>;
-  adminRecipeById: RecipeModel;
-  allOrders: Array<OrderModel>;
-  allOrdersByUserId: Array<OrderModel>;
-  allProductVariants: Array<ProductVariantModel>;
-  allProducts: Array<ProductModel>;
-  allRecipes: Array<RecipeModel>;
-  allUsers: Array<UserModel>;
-  fullProfile: FullProfileModel;
-  getAllShoppingLists: Array<ShoppingListModel>;
-  getCartByUserId: CartModel;
-  me: UserModel;
-  newTokens: AuthResponse;
-  orderById: OrderModel;
-  orderByReference: OrderModel;
-  productById: ProductModel;
-  productsWithoutVariants: Array<ProductModel>;
-  recipeBySlug: RecipeModel;
-  userByEmail: UserModel;
-  userById: UserModel;
-  validateResetToken: Scalars['Boolean']['output'];
-  variantById: ProductVariantModel;
+  auth_newTokens: AuthResponse;
+  auth_validateResetToken: Scalars['Boolean']['output'];
+  carts_getMyCart: CartModel;
+  ordersAdmin_getAllOrders: Array<OrderModel>;
+  orders_getAllMyOrders: Array<OrderModel>;
+  orders_getOrderById: OrderModel;
+  orders_getOrderByReference: OrderModel;
+  productFamily_getAllFamilies: Array<ProductFamilyModel>;
+  productFamily_getFamilyById: ProductFamilyModel;
+  productVariants_getAllVariantsForProduct: Array<ProductVariantModel>;
+  productVariants_getVariantById: ProductVariantModel;
+  products_getAllProducts: Array<ProductModel>;
+  products_getProductById: ProductModel;
+  products_getWithoutVariants: Array<ProductModel>;
+  recipeDraftsAdmin_getAllDrafts: RecipeDraftsPaginationModel;
+  recipeDraftsAdmin_getDraftById: AdminRecipeDraftModel;
+  recipeDrafts_getAllMyDrafts: Array<RecipeDraftModel>;
+  recipeDrafts_getDraftById: RecipeDraftModel;
+  recipesAdmin_getAllRecipes: Array<RecipeModel>;
+  recipesAdmin_getRecipeById: RecipeModel;
+  recipes_getAllRecipes: Array<RecipeModel>;
+  recipes_getRecipeBySlug: RecipeModel;
+  shoppingListsAdmin_getAllShoppingLists: Array<ShoppingListModel>;
+  usersAdmin_getAllUsers: Array<UserModel>;
+  usersAdmin_getUserByEmail: UserModel;
+  usersAdmin_getUserById: UserModel;
+  users_getFullProfile: FullProfileModel;
+  users_getMe: UserModel;
 };
 
 
-export type QueryAdminRecipeByIdArgs = {
-  recipeId: Scalars['String']['input'];
+export type QueryAuth_ValidateResetTokenArgs = {
+  token: Scalars['String']['input'];
 };
 
 
-export type QueryAllOrdersByUserIdArgs = {
+export type QueryOrders_GetAllMyOrdersArgs = {
   userId?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-export type QueryAllProductVariantsArgs = {
-  productId: Scalars['String']['input'];
-};
-
-
-export type QueryAllRecipesArgs = {
-  input: RecipesQueryInput;
-};
-
-
-export type QueryOrderByIdArgs = {
+export type QueryOrders_GetOrderByIdArgs = {
   orderId: Scalars['String']['input'];
   userId?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-export type QueryOrderByReferenceArgs = {
+export type QueryOrders_GetOrderByReferenceArgs = {
   orderReference: Scalars['String']['input'];
   userId?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-export type QueryProductByIdArgs = {
+export type QueryProductFamily_GetFamilyByIdArgs = {
+  familyId: Scalars['String']['input'];
+};
+
+
+export type QueryProductVariants_GetAllVariantsForProductArgs = {
   productId: Scalars['String']['input'];
 };
 
 
-export type QueryRecipeBySlugArgs = {
+export type QueryProductVariants_GetVariantByIdArgs = {
+  variantId: Scalars['String']['input'];
+};
+
+
+export type QueryProducts_GetProductByIdArgs = {
+  productId: Scalars['String']['input'];
+};
+
+
+export type QueryRecipeDraftsAdmin_GetAllDraftsArgs = {
+  input: RecipeDraftsQueryInput;
+};
+
+
+export type QueryRecipeDraftsAdmin_GetDraftByIdArgs = {
+  recipeDraftId: Scalars['String']['input'];
+};
+
+
+export type QueryRecipeDrafts_GetDraftByIdArgs = {
+  recipeDraftId: Scalars['String']['input'];
+};
+
+
+export type QueryRecipesAdmin_GetRecipeByIdArgs = {
+  recipeId: Scalars['String']['input'];
+};
+
+
+export type QueryRecipes_GetAllRecipesArgs = {
+  input: RecipesQueryInput;
+};
+
+
+export type QueryRecipes_GetRecipeBySlugArgs = {
   slug: Scalars['String']['input'];
 };
 
 
-export type QueryUserByEmailArgs = {
+export type QueryUsersAdmin_GetUserByEmailArgs = {
   email: Scalars['String']['input'];
 };
 
 
-export type QueryUserByIdArgs = {
+export type QueryUsersAdmin_GetUserByIdArgs = {
   userId: Scalars['String']['input'];
 };
 
-
-export type QueryValidateResetTokenArgs = {
-  token: Scalars['String']['input'];
+export type RecipeDraftImageModel = {
+  createdAt: Scalars['DateTime']['output'];
+  imgBlobPath: Scalars['String']['output'];
+  imgPosition: Scalars['Int']['output'];
+  imgUrl: Scalars['String']['output'];
+  recipeDraftImageId: Scalars['String']['output'];
+  updatedAt: Scalars['DateTime']['output'];
 };
 
+export type RecipeDraftModel = {
+  calories?: Maybe<Scalars['Int']['output']>;
+  cookingTime?: Maybe<Scalars['Int']['output']>;
+  createdAt: Scalars['DateTime']['output'];
+  description: Scalars['String']['output'];
+  difficulty: Difficulty;
+  dishType: DishType;
+  images: Array<RecipeDraftImageModel>;
+  ingredients: Array<IngredientDraftModel>;
+  nutritionFacts?: Maybe<NutritionFactDraftModel>;
+  publishedRecipeId?: Maybe<Scalars['String']['output']>;
+  recipeDraftId: Scalars['String']['output'];
+  recipeSteps: Array<RecipeStepDraftModel>;
+  reviewNote?: Maybe<Scalars['String']['output']>;
+  reviewedAt?: Maybe<Scalars['DateTime']['output']>;
+  reviewer?: Maybe<UserModel>;
+  status: RecipeDraftStatus;
+  tags: Array<Scalars['String']['output']>;
+  title: Scalars['String']['output'];
+  updatedAt: Scalars['DateTime']['output'];
+  user?: Maybe<UserModel>;
+  userId: Scalars['String']['output'];
+};
 
-export type QueryVariantByIdArgs = {
-  variantId: Scalars['String']['input'];
+export const RecipeDraftStatus = {
+  Approved: 'APPROVED',
+  Pending: 'PENDING',
+  Rejected: 'REJECTED'
+} as const;
+
+export type RecipeDraftStatus = typeof RecipeDraftStatus[keyof typeof RecipeDraftStatus];
+export type RecipeDraftsPaginationModel = {
+  items: Array<AdminRecipeDraftModel>;
+  limit: Scalars['Int']['output'];
+  page: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+  totalPages: Scalars['Int']['output'];
+};
+
+export type RecipeDraftsQueryInput = {
+  limit?: Scalars['Int']['input'];
+  page?: Scalars['Int']['input'];
+  searchTerm?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<RecipeDraftStatus>;
+};
+
+export type RecipeImageInput = {
+  imgBlobPath: Scalars['String']['input'];
+  imgUrl: Scalars['String']['input'];
+};
+
+export type RecipeImageModel = {
+  createdAt: Scalars['DateTime']['output'];
+  imgBlobPath: Scalars['String']['output'];
+  imgPosition: Scalars['Int']['output'];
+  imgUrl: Scalars['String']['output'];
+  recipeImageId: Scalars['String']['output'];
+  updatedAt: Scalars['DateTime']['output'];
 };
 
 export type RecipeInShoppingListInput = {
@@ -590,12 +865,13 @@ export type RecipeModel = {
   description: Scalars['String']['output'];
   difficulty: Difficulty;
   dishType: DishType;
-  ingredients?: Maybe<Array<IngredientModel>>;
+  images: Array<RecipeImageModel>;
+  ingredients: Array<IngredientModel>;
   ingredientsVersion: Scalars['Int']['output'];
   likesCount: Scalars['Int']['output'];
   nutritionFacts?: Maybe<NutritionFactsModel>;
   recipeId: Scalars['String']['output'];
-  recipeSteps?: Maybe<Array<RecipeStepModel>>;
+  recipeSteps: Array<RecipeStepModel>;
   slug: Scalars['String']['output'];
   tags: Array<RecipeTagModel>;
   title: Scalars['String']['output'];
@@ -611,11 +887,36 @@ export const RecipeSort = {
 } as const;
 
 export type RecipeSort = typeof RecipeSort[keyof typeof RecipeSort];
+export type RecipeStepDraftImageModel = {
+  createdAt: Scalars['DateTime']['output'];
+  imgBlobPath: Scalars['String']['output'];
+  imgUrl: Scalars['String']['output'];
+  recipeStepDraftImageId: Scalars['String']['output'];
+  updatedAt: Scalars['DateTime']['output'];
+};
+
+export type RecipeStepDraftModel = {
+  content: Scalars['String']['output'];
+  image?: Maybe<RecipeStepDraftImageModel>;
+  recipeStepDraftId: Scalars['String']['output'];
+  stepNumber: Scalars['Int']['output'];
+  title?: Maybe<Scalars['String']['output']>;
+};
+
+export type RecipeStepImageModel = {
+  createdAt: Scalars['DateTime']['output'];
+  imgBlobPath: Scalars['String']['output'];
+  imgUrl: Scalars['String']['output'];
+  recipeStepImageId: Scalars['String']['output'];
+  updatedAt: Scalars['DateTime']['output'];
+};
+
 export type RecipeStepModel = {
   content: Scalars['String']['output'];
+  image?: Maybe<RecipeStepImageModel>;
   recipeId: Scalars['String']['output'];
   recipeStepId: Scalars['String']['output'];
-  stepNumber?: Maybe<Scalars['Int']['output']>;
+  stepNumber: Scalars['Int']['output'];
   title?: Maybe<Scalars['String']['output']>;
 };
 
@@ -655,6 +956,20 @@ export type RegisterInput = {
   password: Scalars['String']['input'];
 };
 
+export type RejectRecipeDraftInput = {
+  calories?: InputMaybe<Scalars['Int']['input']>;
+  cookingTime?: InputMaybe<Scalars['Int']['input']>;
+  description: Scalars['String']['input'];
+  difficulty: Difficulty;
+  dishType: DishType;
+  images?: InputMaybe<Array<RecipeImageInput>>;
+  nutritionFacts?: InputMaybe<NutritionFactsInput>;
+  recipeSteps: Array<CreateRecipeStepInput>;
+  reviewNote: Scalars['String']['input'];
+  tags: Array<Scalars['String']['input']>;
+  title: Scalars['String']['input'];
+};
+
 export type RemoveCartItemInput = {
   cartItemId: Scalars['String']['input'];
 };
@@ -666,6 +981,14 @@ export type RequestEmailActionsInput = {
 export type ResetPasswordInput = {
   newPassword: Scalars['String']['input'];
   token: Scalars['String']['input'];
+};
+
+export type ResolveDraftIngredientInput = {
+  ingredientNote?: InputMaybe<Scalars['String']['input']>;
+  newProduct?: InputMaybe<CreateProductInput>;
+  productId?: InputMaybe<Scalars['String']['input']>;
+  quantity: Scalars['Decimal']['input'];
+  recipeUnit: RecipeUnit;
 };
 
 export const Role = {
@@ -736,10 +1059,17 @@ export type UpdateIngredientInput = {
   recipeUnit?: InputMaybe<RecipeUnit>;
 };
 
+export type UpdateProductFamilyInput = {
+  familyName?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type UpdateProductInput = {
+  culinaryForm?: InputMaybe<CulinaryForm>;
+  familyId?: InputMaybe<Scalars['String']['input']>;
   iconUrl?: InputMaybe<Scalars['String']['input']>;
   productName?: InputMaybe<Scalars['String']['input']>;
   recipeUnit?: InputMaybe<RecipeUnit>;
+  searchTerms?: InputMaybe<Array<Scalars['String']['input']>>;
 };
 
 export type UpdateProductVariantInput = {
@@ -748,6 +1078,20 @@ export type UpdateProductVariantInput = {
   pricingAmount?: InputMaybe<Scalars['Decimal']['input']>;
   pricingUnit?: InputMaybe<SaleUnit>;
   variantNote?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type UpdateRecipeDraftInput = {
+  calories?: InputMaybe<Scalars['Int']['input']>;
+  cookingTime?: InputMaybe<Scalars['Int']['input']>;
+  description: Scalars['String']['input'];
+  difficulty: Difficulty;
+  dishType: DishType;
+  images?: InputMaybe<Array<RecipeImageInput>>;
+  ingredients: Array<CreateIngredientDraftInput>;
+  nutritionFacts?: InputMaybe<NutritionFactsInput>;
+  recipeSteps: Array<CreateRecipeStepInput>;
+  tags: Array<Scalars['String']['input']>;
+  title: Scalars['String']['input'];
 };
 
 export type UpdateRecipeInput = {
@@ -760,8 +1104,8 @@ export type UpdateRecipeInput = {
   description?: InputMaybe<Scalars['String']['input']>;
   difficulty?: InputMaybe<Difficulty>;
   dishType?: InputMaybe<DishType>;
+  images?: InputMaybe<Array<RecipeImageInput>>;
   nutritionFacts?: InputMaybe<NutritionFactsInput>;
-  slug?: InputMaybe<Scalars['String']['input']>;
   tags?: InputMaybe<Array<Scalars['String']['input']>>;
   title?: InputMaybe<Scalars['String']['input']>;
   updateIngredients?: InputMaybe<Array<UpdateIngredientInput>>;
@@ -770,8 +1114,8 @@ export type UpdateRecipeInput = {
 
 export type UpdateRecipeStepInput = {
   content?: InputMaybe<Scalars['String']['input']>;
+  image?: InputMaybe<RecipeImageInput>;
   recipeStepId: Scalars['String']['input'];
-  stepNumber?: InputMaybe<Scalars['Int']['input']>;
   title?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -839,7 +1183,7 @@ export type RequestVerificationEmailMutationVariables = Exact<{
 }>;
 
 
-export type RequestVerificationEmailMutation = { requestVerificationEmail?: string | null };
+export type RequestVerificationEmailMutation = { resendVerification?: string | null };
 
 export type ResetPasswordMutationVariables = Exact<{
   data: ResetPasswordInput;
@@ -891,7 +1235,7 @@ export type UpdateMeMutationVariables = Exact<{
 }>;
 
 
-export type UpdateMeMutation = { updateUser: { userId: string, email: string, firstName: string, role: Role, avatarUrl?: string | null, avatarBlobPath?: string | null, verificationToken?: string | null } };
+export type UpdateMeMutation = { updateMe: { userId: string, email: string, firstName: string, role: Role, avatarUrl?: string | null, avatarBlobPath?: string | null, verificationToken?: string | null } };
 
 export type GetAllRecipesQueryVariables = Exact<{
   input: RecipesQueryInput;

@@ -26,7 +26,7 @@ export function AvatarUpload({ avatarUrl }: { avatarUrl?: string }) {
       apolloClient.cache.modify({
         id: 'ROOT_QUERY',
         fields: {
-          me(existingMe) {
+          users_getMe(existingMe) {
             if (!existingMe) return existingMe
 
             return {
@@ -58,7 +58,7 @@ export function AvatarUpload({ avatarUrl }: { avatarUrl?: string }) {
       apolloClient.cache.modify({
         id: 'ROOT_QUERY',
         fields: {
-          me(existingMe) {
+          users_getMe(existingMe) {
             if (!existingMe) return existingMe
 
             return {

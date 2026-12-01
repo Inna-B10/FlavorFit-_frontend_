@@ -1,5 +1,5 @@
 mutation UpdateFullProfile($data: FullProfileUpdateInput!) {
-  updateFullProfile(data: $data) {
+  updateFullProfile: users_updateFullProfile(data: $data) {
     fitnessProfile {
       activityLevel
       nutritionGoal

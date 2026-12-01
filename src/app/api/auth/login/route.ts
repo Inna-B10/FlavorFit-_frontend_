@@ -24,7 +24,7 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         query: `
         mutation Login($data: LoginInput!) {
-          login(data: $data) {
+          login: auth_login(data: $data) {
             user { 
               avatarUrl
               email

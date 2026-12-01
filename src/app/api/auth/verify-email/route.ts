@@ -15,7 +15,7 @@ export async function POST(request: Request) {
     body: JSON.stringify({
       query: `
         mutation VerifyEmail($token: String!) {
-          verifyEmail(token: $token) {
+          verifyEmail: auth_verifyEmail(token: $token) {
             user {
               userId
               email

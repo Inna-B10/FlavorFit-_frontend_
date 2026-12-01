@@ -6,7 +6,7 @@ import { requestBackendGraphQL } from '@/shared/lib/auth/route-proxy/requestBack
 
 const ME_QUERY = `
   query Me {
-    me {
+    me: users_getMe {
       userId
       avatarUrl
       avatarBlobPath
@@ -16,7 +16,7 @@ const ME_QUERY = `
 
 const DELETE_AVATAR_MUTATION = `
   mutation DeleteAvatar {
-    deleteAvatar 
+    deleteAvatar: users_deleteAvatar 
   }
 `
 
@@ -88,8 +88,8 @@ export async function DELETE(request: Request) {
         ok: true,
         status: 200,
         body: JSON.stringify({
-          message: 'Avatar delete successfully',
-          user: deleteJson.data.deleteAvatar
+          message: 'Avatar deleted successfully',
+          success: deleteJson.data.deleteAvatar
         })
       }
     }

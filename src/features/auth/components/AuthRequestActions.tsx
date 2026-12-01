@@ -67,13 +67,13 @@ export default function AuthRequestActions({ mode }: { mode: Mode }) {
         }
       )
 
-      if (result.data?.requestVerificationEmail) {
+      if (result.data?.resendVerification) {
         //NB![DEV]
-        if (result?.data?.requestVerificationEmail) {
+        if (result?.data?.resendVerification) {
           console.log(
             '%c🔐 Verification link:',
             'font-weight:bold;background:#B2D480;font-size:14px',
-            result?.data?.requestVerificationEmail
+            result?.data?.resendVerification
           )
           toast.custom(
             t => (

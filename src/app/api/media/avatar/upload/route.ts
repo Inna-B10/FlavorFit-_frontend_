@@ -10,7 +10,7 @@ const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 
 const ME_QUERY = `
   query Me {
-    me {
+    me: users_getMe {
       userId
       avatarUrl
       avatarBlobPath
@@ -20,7 +20,7 @@ const ME_QUERY = `
 
 const UPDATE_AVATAR_MUTATION = `
   mutation UpdateAvatar($data: UpdateAvatarInput!) {
-    updateAvatar(data: $data) {
+    updateAvatar: users_updateAvatar(data: $data) {
       userId
       avatarUrl
       avatarBlobPath

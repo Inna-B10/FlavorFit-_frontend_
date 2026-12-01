@@ -19,7 +19,7 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         query: `
           mutation Logout {
-            logout
+            logout: auth_logout
           }
         `
       })

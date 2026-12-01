@@ -1,5 +1,5 @@
 query GetNewTokens {
-  newTokens {
+  newTokens: auth_newTokens {
     user {
       userId
     }

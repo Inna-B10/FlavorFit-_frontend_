@@ -1,5 +1,5 @@
 mutation UpdateMe($data: UserUpdateInput!) {
-  updateUser(data: $data) {
+  updateMe: users_updateMe(data: $data) {
     userId
     email
     firstName

@@ -6,6 +6,7 @@ MARATHON/reviews
 MARATHON/tasks
 MARATHON/stuff/recipes
 MARATHON/design/images/my design
+*.zip
 
 # dependencies
 /node_modules

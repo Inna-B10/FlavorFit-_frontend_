@@ -23,7 +23,7 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         query: `
         query GetNewTokens {
-          newTokens { user { userId } }
+          newTokens: auth_newTokens { user { userId } }
         }
       `
       })

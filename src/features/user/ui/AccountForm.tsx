@@ -15,13 +15,13 @@ export function AccountForm({ data }: { data: MeQuery }) {
 
   const [updateUser, { loading }] = useMutation(UpdateMeDocument, {
     update(cache, { data }) {
-      const updatedUser = data?.updateUser
+      const updatedUser = data?.updateMe
       if (!updatedUser) return
 
       cache.writeQuery({
         query: MeDocument,
         data: {
-          me: data?.updateUser
+          me: data?.updateMe
         }
       })
     }

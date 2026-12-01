@@ -1,5 +1,5 @@
 query GetFullProfile {
-  fullProfile {
+  fullProfile: users_getFullProfile {
     fitnessProfile {
       activityLevel
       nutritionGoal
