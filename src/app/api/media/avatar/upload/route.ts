@@ -4,9 +4,8 @@ import { finalizeResponse } from '@/shared/lib/auth/route-proxy/finalizeResponse
 import { hasUnauthorizedError } from '@/shared/lib/auth/route-proxy/hasUnauthorizedError'
 import { refreshAuth } from '@/shared/lib/auth/route-proxy/refreshAuth'
 import { requestBackendGraphQL } from '@/shared/lib/auth/route-proxy/requestBackendGraphQL'
-
-const MAX_FILE_SIZE = 2 * 1024 * 1024
-const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp']
+import { getMediaExtension } from '@/shared/lib/media/get-media-extension'
+import { validateImage } from '@/shared/lib/media/validate-image'
 
 const ME_QUERY = `
   query Me {
@@ -28,15 +27,12 @@ const UPDATE_AVATAR_MUTATION = `
   }
 `
 
-function getFileExtension(file: File): 'jpg' | 'jpeg' | 'png' | 'webp' {
-  const fileExtension = file.name.split('.').pop()?.toLowerCase()
-
-  if (fileExtension === 'jpg') return 'jpg'
-  if (fileExtension === 'jpeg') return 'jpeg'
-  if (fileExtension === 'png') return 'png'
-  if (fileExtension === 'webp') return 'webp'
-
-  return 'webp'
+async function deleteBlobSafely(pathname: string): Promise<void> {
+  try {
+    await del(pathname)
+  } catch (error) {
+    console.error('Failed to delete avatar blob', error)
+  }
 }
 
 export async function POST(request: Request) {
@@ -53,25 +49,21 @@ export async function POST(request: Request) {
     const captchaToken = request.headers.get('cf-turnstile-token') ?? ''
 
     const formData = await request.formData()
-    const fileEntry = formData.get('file')
+    const file = formData.get('file')
 
-    if (!(fileEntry instanceof File)) {
-      return Response.json({ message: 'File is required' }, { status: 400 })
+    if (!(file instanceof File)) {
+      return Response.json({ message: 'Image file is required' }, { status: 400 })
     }
 
-    const file = fileEntry
+    const validation = await validateImage(file)
 
-    if (!ALLOWED_TYPES.includes(file.type)) {
-      return Response.json({ message: 'Invalid file type' }, { status: 400 })
-    }
-
-    if (file.size > MAX_FILE_SIZE) {
-      return Response.json({ message: 'File size must be less than 2MB' }, { status: 400 })
+    if (!validation.ok) {
+      return Response.json({ message: validation.message }, { status: 400 })
     }
 
     let refreshSetCookieHeader: string | null = null
 
-    async function executeWithCookie(currentCookieHeader: string) {
+    async function executeWithCookie(currentCookieHeader: string, file: File) {
       const meRes = await requestBackendGraphQL({
         body: JSON.stringify({
           query: ME_QUERY
@@ -100,19 +92,22 @@ export async function POST(request: Request) {
             avatarBlobPath?: string | null
           } | null
         }
+        errors?: Array<{ message?: string }>
       }
 
       const user = meJson?.data?.me
 
-      if (!meRes.ok || !user?.userId) {
+      if (!meRes.ok || meJson.errors?.length || !user?.userId) {
         return {
           ok: false,
-          status: meRes.status || 500,
-          body: JSON.stringify({ message: 'Failed to get current user' })
+          status: meRes.ok ? 502 : meRes.status,
+          body: JSON.stringify({
+            message: 'Failed to get current user'
+          })
         }
       }
 
-      const extension = getFileExtension(file)
+      const extension = getMediaExtension(file)
       const pathname = `avatars/${user.userId}/${Date.now()}-${crypto.randomUUID()}.${extension}`
 
       const blob = await put(pathname, file, {
@@ -139,8 +134,9 @@ export async function POST(request: Request) {
       })
 
       const updateText = await updateRes.text()
+
       if (updateRes.status === 401 || hasUnauthorizedError(updateText)) {
-        await del(blob.url)
+        await deleteBlobSafely(blob.pathname)
 
         return {
           ok: false,
@@ -160,22 +156,22 @@ export async function POST(request: Request) {
         errors?: Array<{ message?: string }>
       }
 
-      if (!updateRes.ok || updateJson.errors || !updateJson.data?.updateAvatar) {
-        await del(blob.url)
-
+      if (!updateRes.ok || updateJson.errors?.length || !updateJson.data?.updateAvatar) {
         return {
           ok: false,
-          status: updateRes.status || 500,
-          body: JSON.stringify({ message: 'Failed to save avatar' })
+          status: updateRes.ok ? 502 : updateRes.status,
+          body: JSON.stringify({
+            message: 'Failed to save avatar'
+          })
         }
       }
 
-      if (user.avatarBlobPath) {
-        try {
-          await del(user.avatarBlobPath)
-        } catch {
-          // Ignore old blob deletion errors
-        }
+      if (
+        user.avatarBlobPath &&
+        user.avatarBlobPath !== blob.pathname &&
+        user.avatarBlobPath.startsWith(`avatars/${user.userId}/`)
+      ) {
+        await deleteBlobSafely(user.avatarBlobPath)
       }
 
       return {
@@ -190,17 +186,15 @@ export async function POST(request: Request) {
       }
     }
 
-    let result = await executeWithCookie(cookieHeader)
+    let result = await executeWithCookie(cookieHeader, file)
 
-    const isUnauthorized = result.status === 401 || hasUnauthorizedError(result.body)
-
-    if (isUnauthorized) {
+    if (!result.ok && result.status === 401) {
       const refresh = await refreshAuth(cookieHeader)
 
       refreshSetCookieHeader = refresh.refreshSetCookieHeader
 
       if (refresh.ok && refresh.refreshedCookieHeader) {
-        result = await executeWithCookie(refresh.refreshedCookieHeader)
+        result = await executeWithCookie(refresh.refreshedCookieHeader, file)
       }
     }
 

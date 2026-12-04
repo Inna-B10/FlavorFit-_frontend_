@@ -1,6 +1,7 @@
 import { cookies } from 'next/headers'
 import { del } from '@vercel/blob'
 import { finalizeResponse } from '@/shared/lib/auth/route-proxy/finalizeResponse'
+import { hasUnauthorizedError } from '@/shared/lib/auth/route-proxy/hasUnauthorizedError'
 import { refreshAuth } from '@/shared/lib/auth/route-proxy/refreshAuth'
 import { requestBackendGraphQL } from '@/shared/lib/auth/route-proxy/requestBackendGraphQL'
 
@@ -47,19 +48,25 @@ export async function DELETE(request: Request) {
         captchaToken
       })
 
-      const meJson = await meRes.json()
-      const user = meJson?.data?.me
+      const meText = await meRes.text()
 
-      if (!meRes.ok || !user?.userId) {
+      if (meRes.status === 401 || hasUnauthorizedError(meText)) {
         return {
           ok: false,
-          status: meRes.status || 401,
+          status: 401,
           body: JSON.stringify({ message: 'Unauthorized' })
         }
       }
 
-      if (user.avatarBlobPath) {
-        await del(user.avatarBlobPath)
+      const meJson = JSON.parse(meText)
+      const user = meJson?.data?.me
+
+      if (!meRes.ok || meJson.errors?.length || !user?.userId) {
+        return {
+          ok: false,
+          status: meRes.ok ? 502 : meRes.status,
+          body: JSON.stringify({ message: 'Failed to get current user' })
+        }
       }
 
       const deleteRes = await requestBackendGraphQL({
@@ -74,13 +81,32 @@ export async function DELETE(request: Request) {
       })
 
       const deleteText = await deleteRes.text()
-      const deleteJson = JSON.parse(deleteText)
 
-      if (!deleteRes.ok || deleteJson.errors) {
+      if (deleteRes.status === 401 || hasUnauthorizedError(deleteText)) {
         return {
           ok: false,
-          status: deleteRes.status || 500,
-          body: JSON.stringify({ message: 'Failed to delete avatar' })
+          status: 401,
+          body: JSON.stringify({ message: 'Unauthorized' })
+        }
+      }
+
+      const deleteJson = JSON.parse(deleteText)
+
+      if (!deleteRes.ok || deleteJson.errors?.length || deleteJson.data?.deleteAvatar !== true) {
+        return {
+          ok: false,
+          status: deleteRes.ok ? 502 : deleteRes.status,
+          body: JSON.stringify({
+            message: 'Failed to delete avatar'
+          })
+        }
+      }
+
+      if (user.avatarBlobPath && user.avatarBlobPath.startsWith(`avatars/${user.userId}/`)) {
+        try {
+          await del(user.avatarBlobPath)
+        } catch (error) {
+          console.error('Failed to delete old avatar blob', error)
         }
       }
 
@@ -88,8 +114,7 @@ export async function DELETE(request: Request) {
         ok: true,
         status: 200,
         body: JSON.stringify({
-          message: 'Avatar deleted successfully',
-          success: deleteJson.data.deleteAvatar
+          message: 'Avatar deleted successfully'
         })
       }
     }
