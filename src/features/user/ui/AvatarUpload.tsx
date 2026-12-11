@@ -91,7 +91,7 @@ export function AvatarUpload({ avatarUrl }: { avatarUrl?: string }) {
           disabled={!avatarUrl || isUploading || isDeleting}
           variant='destructive'
           size='xs'
-          className='bg-destructive/60 rounded-2xl px-3'
+          className='rounded-2xl px-4'
         >
           Delete
         </Button>

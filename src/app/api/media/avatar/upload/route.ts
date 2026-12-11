@@ -5,6 +5,7 @@ import { hasUnauthorizedError } from '@/shared/lib/auth/route-proxy/hasUnauthori
 import { refreshAuth } from '@/shared/lib/auth/route-proxy/refreshAuth'
 import { requestBackendGraphQL } from '@/shared/lib/auth/route-proxy/requestBackendGraphQL'
 import { getMediaExtension } from '@/shared/lib/media/get-media-extension'
+import { signUpload } from '@/shared/lib/media/sign-upload.helper'
 import { validateImage } from '@/shared/lib/media/validate-image'
 
 const ME_QUERY = `
@@ -115,6 +116,11 @@ export async function POST(request: Request) {
         addRandomSuffix: false,
         contentType: file.type
       })
+      const { expiresAt, uploadSignature } = signUpload({
+        userId: user.userId,
+        url: blob.url,
+        pathname: blob.pathname
+      })
 
       const updateRes = await requestBackendGraphQL({
         body: JSON.stringify({
@@ -122,7 +128,9 @@ export async function POST(request: Request) {
           variables: {
             data: {
               avatarUrl: blob.url,
-              avatarBlobPath: blob.pathname
+              avatarBlobPath: blob.pathname,
+              expiresAt,
+              uploadSignature
             }
           }
         }),

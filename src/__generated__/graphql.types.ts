@@ -1044,6 +1044,8 @@ export type ToggleLikeResponse = {
 export type UpdateAvatarInput = {
   avatarBlobPath: Scalars['String']['input'];
   avatarUrl: Scalars['String']['input'];
+  expiresAt: Scalars['Int']['input'];
+  uploadSignature: Scalars['String']['input'];
 };
 
 export type UpdateCartItemPurchaseInput = {
